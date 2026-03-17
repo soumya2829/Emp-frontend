@@ -1,0 +1,49 @@
+import { useState } from "react"
+import { addEmp } from "../Services/EmpService";
+
+function AddEmp(){
+    const[name,setName]=useState("");
+    const[desg,setDesg]=useState("");
+    const[salary,setSalary]=useState("");
+
+       const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const emp={name,desg,salary};
+
+        addEmp(emp)
+            .then(()=>{
+                alert("Employee Added Successfully....");
+                setName("");
+                setDesg("");
+                setSalary("");
+            })
+            .catch(error=>console.error(error));
+    
+    };
+    
+    return (
+        <div>
+            <h2>Add Employee</h2>
+            <form action="" onSubmit={handleSubmit}>
+                <input type="text"
+                placeholder="Name"
+                value={name}
+                onChange={(e)=>setName(e.target.value)}
+                /> <br /><br />
+                <input type="text"
+                placeholder="Desg"
+                value={desg}
+                onChange={(e)=>setDesg(e.target.value)}
+                /> <br /><br />
+                <input type="number"
+                placeholder="Salary"
+                value={salary}
+                onChange={(e)=>setSalary(e.target.value)}
+                /> <br /><br />
+                <button type="Submit">Add Emp</button>
+            </form>
+        </div>
+    )
+}
+export default AddEmp;
