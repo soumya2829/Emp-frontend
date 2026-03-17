@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { getEmps ,deleteEmp,updateEmp} from "../Services/EmpService";
-
+import { getEmps, deleteEmp, updateEmp } from "../Services/EmpService";
 function EmpList() {
     //get Employees
     const [emps, setEmps] = useState([]);

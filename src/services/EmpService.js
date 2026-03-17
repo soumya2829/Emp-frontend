@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL="http://localhost:8080/api/emp";
+const API_URL="https://employee-backend.onrender.com/api/emp"
+;
 export const updateEmp = (id, emp) =>
     axios.put(`${API_URL}/update/${id}`, emp);
 
